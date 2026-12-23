@@ -8,7 +8,7 @@
   <p><a href="README.md">繁體中文</a> | English</p>
 </div>
 
-Flipside is an [Astro](https://astro.build/) template for a personal web page and blog. The home page has two faces, Work and Life. A visitor switches between them to see one person from two sides.
+Flipside is an [Astro](https://astro.build/) template for a personal web page and blog. The About page has two faces, Work and Life. A visitor switches between them to see one person from two sides.
 
 <p align="center">
   <a href="https://astro-flipside.vercel.app/"><img src="docs/hero.jpg" width="720" alt="Flipside at a glance: the Work and Life faces, gallery, post list, code blocks, and the dark theme"></a>

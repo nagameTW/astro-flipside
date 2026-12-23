@@ -8,7 +8,7 @@
   <p>繁體中文 | <a href="README.en.md">English</a></p>
 </div>
 
-Flipside 是 [Astro](https://astro.build/) 的個人網頁與部落格範本。首頁有 Work 與 Life 兩面，訪客可以切換，從不同角度認識同一個人。
+Flipside 是 [Astro](https://astro.build/) 的個人網頁與部落格範本。「關於」頁有 Work 與 Life 兩面，訪客可以切換，從不同角度認識同一個人。
 
 <p align="center">
   <a href="https://astro-flipside.vercel.app/"><img src="docs/hero.jpg" width="720" alt="Flipside 頁面總覽，包含 Work 與 Life 兩面、相簿、文章列表、程式碼區塊與暗色主題"></a>

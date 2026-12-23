@@ -12,7 +12,7 @@ These entries become the first version, `0.1.0`.
 
 ### Added
 
-- 個人網頁有 Work 與 Life 兩面，訪客可以切換。 / A personal page with a Work face and a Life face. Visitors can switch between them.
+- 「關於」頁有 Work 與 Life 兩面，訪客可以切換。 / An About page with a Work face and a Life face. Visitors can switch between them.
 - 文章、標籤、依年份瀏覽、專案、相簿、RSS 與 sitemap。 / Posts, tags, posts by year, projects, a gallery, RSS and a sitemap.
 - 以 Pagefind 建立的全文搜尋，不需要伺服器。 / Full-text search with Pagefind. It needs no server.
 - 介面文字有繁體中文與英文，由 `src/config.ts` 的 `locale` 設定。 / Interface text in zh-TW and English, set by `locale` in `src/config.ts`.
