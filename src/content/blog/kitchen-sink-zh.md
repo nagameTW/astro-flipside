@@ -72,8 +72,7 @@ export function add(a: number, b: number): number {
   進來的圖片完全相同（已驗證：會渲染成
   `/astro-flipside/_astro/avatar.<hash>.webp`——Astro 預設的圖片服務會把
   點陣圖重新編碼成 webp，跟這裡原本那張 SVG「原封不動複製」的行為不同）。
-  純 Markdown 的 `![](/og.png)` 這類絕對路徑不會有這層處理，只有 frontmatter 的 `heroImage`
-  （見 BlogPost.astro）和這種 colocated 相對路徑才會自動帶 base 前綴。
+  `![](/og.png)` 這類絕對路徑指向 `public/` 的檔案，會自動帶上 base 前綴，但不會最佳化。
   （照片：Baruk Granda，跟 Life／Work 卡片同一張大頭貼——
   https://unsplash.com/photos/OHLRskxOpjI。）
 -->
@@ -84,14 +83,11 @@ export function add(a: number, b: number): number {
 
 <!--
   縮放需要一個真正的 width 屬性，但 Markdown 的 ![]() 語法沒辦法設定，所以
-  這裡改用 raw HTML —— Astro 的 Markdown 管線會原封不動地照抄過去（已用
-  `npm run build` 驗證：src 完全照字面輸出，沒有雜湊、也沒有加上 base
-  前綴）。這也代表常見的 root-relative 捷徑在這裡會 404（已對照
-  `npm run preview` 確認）：唯一真的能解析成功的 src，是手動把 base 前綴寫
-  進 `public/` 檔案路徑裡，跟 `src/config.ts` 的 `SITE.base` 是同一個字串。
+  這裡改用 raw HTML。`src` 以 `/` 開頭，指向 `public/` 的檔案。
+  `plugins/rehype-base-images.mjs` 會在建置時加上 base 前綴。圖片不會最佳化，檔名也沒有雜湊。
 -->
 
-<img src="/astro-flipside/og.png" width="160" alt="圖片縮放示範">
+<img src="/og.png" width="160" alt="圖片縮放示範">
 
 ## 數學與圖表
 

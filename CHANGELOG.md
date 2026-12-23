@@ -6,9 +6,11 @@ This file records the changes that users can notice. The format follows [Keep a 
 
 ## [Unreleased]
 
-下列內容將以首個版本 `0.1.0` 發佈。
+## [0.1.0] - 2026-12-23
 
-These entries become the first version, `0.1.0`.
+首個有版本號的 release。
+
+The first release with a version number.
 
 ### Added
 
@@ -32,10 +34,12 @@ These entries become the first version, `0.1.0`.
 ### Fixed
 
 - README 的 Node.js 需求改為 22.23.4 以上，與 Astro 7.5 的需求一致。 / The README now asks for Node.js 22.23.4 or later, which is what Astro 7.5 needs.
+- 文章中以 `/` 開頭的圖片路徑會自動加上 `base`。兩篇示範文章的圖片在 Vercel 與其他 `base` 都會顯示。 / Image paths in posts that start with `/` now get the `base`. The images in the two demo posts show on Vercel and with any other `base`.
 
 ### Security
 
 - 更新有已知漏洞的相依套件。 / Updated dependencies that had known vulnerabilities.
 - workflow 只在需要的 job 使用寫入權限，checkout 不保留憑證。 / Workflows give write access only to the job that needs it, and checkout keeps no credentials.
 
-[Unreleased]: https://github.com/nagameTW/astro-flipside/commits/main
+[Unreleased]: https://github.com/nagameTW/astro-flipside/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/nagameTW/astro-flipside/releases/tag/v0.1.0
