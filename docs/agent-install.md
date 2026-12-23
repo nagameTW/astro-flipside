@@ -72,7 +72,7 @@ Edit `src/config.ts` in the new folder.
 | `title`, `description`, `author` | Text                        | Ask the user                                                               |
 | `locale`                         | `"zh-TW"` or `"en"`         | Ask the user                                                               |
 
-No setting is a secret. The [README](../README.en.md#change-the-content) lists the files with the demo content.
+No setting is a secret. The [README](https://github.com/nagameTW/astro-flipside/blob/main/README.en.md#change-the-content) lists the files with the demo content.
 
 ## 4. Verify
 

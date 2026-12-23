@@ -53,7 +53,7 @@ For Vercel, other hosts, or a repo named `YOUR-NAME.github.io`, see [Deploy](doc
 
 ### Preview on your computer
 
-You need Node.js 22.23.4 or later, and Git. First create the repo and download it. With the [GitHub CLI](https://cli.github.com/):
+You need Node.js 22.23.4 or later, and Git. Tested on Ubuntu 24.04. Not tested on macOS or Windows. First create the repo and download it. With the [GitHub CLI](https://cli.github.com/):
 
 ```bash
 gh repo create my-flipside --template nagameTW/astro-flipside --public --clone
@@ -90,6 +90,8 @@ If you use a coding agent, give it [docs/agent-install.md](docs/agent-install.md
 
 [Adding content](docs/adding-content.en.md) shows the format of posts, projects and photos. To change the interface to English, set `locale` to `"en"` in `src/config.ts`.
 
+When you write your own `README.md`, delete `README.en.md`. The `test` job in CI fails if the headings or code blocks of the two files differ. `.github/workflows/claude-review.yml` is an optional PR review. It is skipped if its secret is not set, and you can delete it.
+
 | Command           | What it does                                              |
 | ----------------- | --------------------------------------------------------- |
 | `npm run dev`     | Starts the local dev server                               |
@@ -102,7 +104,7 @@ If you use a coding agent, give it [docs/agent-install.md](docs/agent-install.md
 - A site has one interface language. zh-TW and English are included. For another language, translate `src/locales/en.ts`.
 - In `npm run dev`, search works only after you run `npm run build` once, and math has no styles. Use `npm run preview` to check these two.
 - Math, Mermaid diagrams and [giscus](https://giscus.app/) comments are off by default. Turn them on under `features` in `src/config.ts`.
-- The demo post "Kitchen sink" has one image with the fixed path `/astro-flipside/og.png`. It does not show after you change `base`. Other pages are not affected.
+- The demo posts "Kitchen sink" and 「功能總覽」 each have one image with the fixed path `/astro-flipside/og.png`. It does not show if `base` is different, which includes Vercel. Other pages are not affected.
 
 ## Update and remove
 

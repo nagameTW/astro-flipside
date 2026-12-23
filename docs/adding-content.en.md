@@ -28,7 +28,7 @@ becomes responsive webp automatically. Code blocks, tables, the table of
 contents and tags are built in.
 ```
 
-The demo post "Kitchen sink" ([`kitchen-sink.md`](../src/content/blog/kitchen-sink.md)) shows every layout you can use.
+The demo post "Kitchen sink" ([`kitchen-sink.md`](https://github.com/nagameTW/astro-flipside/blob/main/src/content/blog/kitchen-sink.md)) shows every layout you can use.
 
 ## Add a project
 

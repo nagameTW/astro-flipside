@@ -53,7 +53,7 @@ Flipside 是 [Astro](https://astro.build/) 的個人網頁與部落格範本。�
 
 ### 在本機預覽
 
-需要 Node.js 22.23.4 以上與 Git。先建立 repo 並下載。以 [GitHub CLI](https://cli.github.com/) 建立：
+需要 Node.js 22.23.4 以上與 Git。已在 Ubuntu 24.04 測試，macOS 與 Windows 未經測試。先建立 repo 並下載。以 [GitHub CLI](https://cli.github.com/) 建立：
 
 ```bash
 gh repo create my-flipside --template nagameTW/astro-flipside --public --clone
@@ -90,6 +90,8 @@ npm run dev
 
 文章、專案與相簿的格式見[新增內容](docs/adding-content.md)。將 `src/config.ts` 的 `locale` 設為 `"en"`，介面會改為英文。
 
+改寫 `README.md` 時，刪除 `README.en.md`。兩份的標題與程式碼區塊不一致時，CI 的 `test` 會失敗。`.github/workflows/claude-review.yml` 是選用的 PR 審查，未設定 secret 時會略過，也可以刪除。
+
 | 指令              | 作用                               |
 | ----------------- | ---------------------------------- |
 | `npm run dev`     | 啟動本機開發伺服器                 |
@@ -102,7 +104,7 @@ npm run dev
 - 一個網站只有一種介面語言。內建繁體中文與英文，其他語言要自行翻譯 `src/locales/en.ts`。
 - `npm run dev` 要先執行過一次 `npm run build` 才能搜尋，也不顯示數學公式的樣式。檢查這兩項時使用 `npm run preview`。
 - 數學公式、Mermaid 圖表與 [giscus](https://giscus.app/) 留言預設關閉，在 `src/config.ts` 的 `features` 開啟。
-- 示範文章「功能總覽」有一張圖寫死路徑 `/astro-flipside/og.png`。修改 `base` 後該圖不會顯示，其他頁面不受影響。
+- 示範文章「功能總覽」與「Kitchen sink」各有一張圖寫死路徑 `/astro-flipside/og.png`。`base` 不同時該圖不會顯示，Vercel 也是如此，其他頁面不受影響。
 
 ## 更新與移除
 

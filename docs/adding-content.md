@@ -27,7 +27,7 @@ draft: true # 草稿只在 dev 顯示，建置時自動排除
 webp 並產生響應式尺寸。程式碼區塊、表格、目錄與標籤都是內建功能。
 ```
 
-範例文章「功能總覽」（[`kitchen-sink-zh.md`](../src/content/blog/kitchen-sink-zh.md)）列出所有可用的排版。
+範例文章「功能總覽」（[`kitchen-sink-zh.md`](https://github.com/nagameTW/astro-flipside/blob/main/src/content/blog/kitchen-sink-zh.md)）列出所有可用的排版。
 
 ## 加一個專案
 
