@@ -6,17 +6,21 @@ Thanks for wanting to contribute to this template.
 
 ## 開發環境設置 / Development setup
 
+需要 Node.js 22.23.4 以上。`scripts/check.sh` 另外需要 Python 3.9 以上。
+
+You need Node.js 22.23.4 or later. `scripts/check.sh` also needs Python 3.9 or later.
+
 ```bash
 npm install
 npm run dev
 ```
 
-開 PR 之前，先在本機跑一次 CI 會跑的檢查：
+開 PR 之前，先在本機執行與 CI 相同的檢查。腳本會重新安裝 `node_modules`。
 
-Before opening a PR, run the same checks CI runs, locally:
+Before you open a PR, run the same checks as CI. The script reinstalls `node_modules`.
 
 ```bash
-npm run check && npm run build && npm test
+./scripts/check.sh
 ```
 
 `npm audit` 目前應該回報 0 筆問題（Astro 7 升級後已清空）。若有新的
@@ -71,6 +75,8 @@ In English:
 - 區塊維持資料驅動：區塊元件從 `src/data/*.ts` 拿內容，資料是空的就什麼都
   不渲染（例如 `Cards.astro` 裡的 `cards.length > 0 && (...)`）。不要把
   內容寫死在區塊元件裡。
+- 使用者會注意到的變更，在 `CHANGELOG.md` 的 `[Unreleased]` 加一行。
+- README 的兩個語言版本要一起修改，程式碼區塊必須相同。
 - 介面字串的改動要**同時**更新 `src/locales/en.ts` 和
   `src/locales/zh-TW.ts`，放在同一個 PR 裡。任何一份字典悄悄落後另一份，
   都算是一個 bug。
@@ -89,6 +95,10 @@ In English:
   `src/data/*.ts` and render nothing when the data is empty (e.g.
   `cards.length > 0 && (...)` in `Cards.astro`). Never hardcode content
   into a block component.
+- Add one line under `[Unreleased]` in `CHANGELOG.md` for a change that
+  users can notice.
+- Change both language versions of the README together. Their code blocks
+  must be identical.
 - A UI-string change must update **both** `src/locales/en.ts` and
   `src/locales/zh-TW.ts` in the same PR. Either dictionary silently
   falling behind the other counts as a bug.

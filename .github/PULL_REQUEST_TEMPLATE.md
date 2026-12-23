@@ -31,8 +31,8 @@ Fixes #<!-- 填入 issue 編號，或刪掉這行 / issue number, or delete this
 
 ## 檢查清單 / Checklist
 
-- [ ] `npm run check && npm run build && npm test` 本機皆通過 / All pass locally
+- [ ] `./scripts/check.sh` 在本機通過 / Passes locally
 - [ ] 沒有引入個人資料：見 [CONTRIBUTING.md](../CONTRIBUTING.md#個人資料) 的檢查項目 / No personal data introduced: see the CONTRIBUTING.md checklist
 - [ ] 若改動任何介面字串，`src/locales/en.ts` 和 `src/locales/zh-TW.ts` 已在同一個 PR 內一起更新 / Any UI-string change updates both locale dictionaries in the same PR
-- [ ] 行為變更時已更新對應文件（README／CONTRIBUTING） / Docs (README / CONTRIBUTING) updated for behavior changes
+- [ ] 行為變更時已更新對應文件（README／CONTRIBUTING／CHANGELOG） / Docs (README / CONTRIBUTING / CHANGELOG) updated for behavior changes
 - [ ] PR 標題符合 [Conventional Commits](https://www.conventionalcommits.org/) 規範，因為它會成為 squash-merge 後的 commit message / PR title follows Conventional Commits — it becomes the squash-merge commit message
