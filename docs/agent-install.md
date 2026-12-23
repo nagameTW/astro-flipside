@@ -123,4 +123,4 @@ A repo made from the template does not update itself. Read the [changelog](https
 
 - Site: ask the user to open **Settings → Pages** in the repo and select **Unpublish site** in the menu next to the URL. The repo stays.
 - Local copy: check `git status` and `git log origin/main..HEAD` for work that is not on GitHub. Show the result and ask the user. Then delete the folder `~/my-flipside`.
-- GitHub repo: the user deletes it in **Settings**. Warning: this cannot be undone after GitHub's restore period.
+- GitHub repo: the user deletes it in **Settings**. Warning: GitHub can restore a deleted repo only within 90 days.

@@ -31,7 +31,7 @@ Use something else when: you want a documentation site ([Starlight](https://star
 
 These steps need only a browser and a GitHub account. They publish the site to GitHub Pages. The example repo is named `my-flipside`. If you use another name, change it in every step.
 
-**1. Create the repo.** On [the page of this repo](https://github.com/nagameTW/astro-flipside), select **Use this template → Create a new repository**. Enter the name `my-flipside`, select **Public**, then select **Create repository**.
+**1. Create the repo.** On [the page of this repo](https://github.com/nagameTW/astro-flipside), select **Use this template → Create a new repository**. Enter the name `my-flipside`, select **Public**, then select the create button at the bottom. GitHub Pages needs a public repo on the free plan.
 
 **2. Turn on GitHub Pages.** In the new repo, open **Settings → Pages**. Set **Source** to **GitHub Actions**.
 
@@ -102,6 +102,7 @@ If you use a coding agent, give it [docs/agent-install.md](docs/agent-install.md
 - A site has one interface language. zh-TW and English are included. For another language, translate `src/locales/en.ts`.
 - In `npm run dev`, search works only after you run `npm run build` once, and math has no styles. Use `npm run preview` to check these two.
 - Math, Mermaid diagrams and [giscus](https://giscus.app/) comments are off by default. Turn them on under `features` in `src/config.ts`.
+- The demo post "Kitchen sink" has one image with the fixed path `/astro-flipside/og.png`. It does not show after you change `base`. Other pages are not affected.
 
 ## Update and remove
 

@@ -31,7 +31,7 @@ Flipside 是 [Astro](https://astro.build/) 的個人網頁與部落格範本。�
 
 下列步驟只使用瀏覽器與 GitHub 帳號，網站會發佈到 GitHub Pages。範例的 repo 名稱是 `my-flipside`，換成其他名稱時，步驟中的名稱也要一起更換。
 
-**1. 建立 repo。** 在[本 repo 的頁面](https://github.com/nagameTW/astro-flipside)選取 **Use this template → Create a new repository**。名稱填 `my-flipside`，選擇 **Public**，再選取 **Create repository**。
+**1. 建立 repo。** 在[本 repo 的頁面](https://github.com/nagameTW/astro-flipside)選取 **Use this template → Create a new repository**。名稱填 `my-flipside`，選擇 **Public**，再選取頁面底部的建立按鈕。免費方案的 GitHub Pages 需要公開的 repo。
 
 **2. 開啟 GitHub Pages。** 在新 repo 開啟 **Settings → Pages**，將 **Source** 設為 **GitHub Actions**。
 
@@ -102,6 +102,7 @@ npm run dev
 - 一個網站只有一種介面語言。內建繁體中文與英文，其他語言要自行翻譯 `src/locales/en.ts`。
 - `npm run dev` 要先執行過一次 `npm run build` 才能搜尋，也不顯示數學公式的樣式。檢查這兩項時使用 `npm run preview`。
 - 數學公式、Mermaid 圖表與 [giscus](https://giscus.app/) 留言預設關閉，在 `src/config.ts` 的 `features` 開啟。
+- 示範文章「功能總覽」有一張圖寫死路徑 `/astro-flipside/og.png`。修改 `base` 後該圖不會顯示，其他頁面不受影響。
 
 ## 更新與移除
 
