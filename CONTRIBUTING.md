@@ -28,6 +28,10 @@ upgrade). If new advisories appear, dependabot tracks them weekly
 (`.github/dependabot.yml`); advisories that only affect build tooling can
 wait for a routine update — never force through with `--force`.
 
+`package.json` 的 `overrides` 指定 `css-select`、`css-what` 與 `katex` 的版本，因為上游套件仍要求有安全性問題的舊版。上游更新後即可移除。
+
+The `overrides` in `package.json` set the versions of `css-select`, `css-what` and `katex`, because the packages that use them still ask for old versions with security advisories. Remove an override once its upstream package updates.
+
 ## 專案地圖 / Project map
 
 - `src/config.ts`：網站設定的唯一來源（標題、導覽列、功能旗標、社群連結）。
