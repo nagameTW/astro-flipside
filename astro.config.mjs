@@ -14,6 +14,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { remarkReadingTime } from "./plugins/remark-reading-time.mjs";
 import { remarkMermaid } from "./plugins/remark-mermaid.mjs";
+import { rehypeBaseImages } from "./plugins/rehype-base-images.mjs";
 import { rehypeTaskListA11y } from "./plugins/rehype-task-list-a11y.mjs";
 import SITE from "./src/config.ts";
 // Works from config-land because src/locales uses relative imports only —
@@ -232,6 +233,7 @@ export default defineConfig({
         rehypeSlug,
         // Names GFM task-list checkboxes so they pass the a11y label check.
         [rehypeTaskListA11y, t["post.taskLabel"]],
+        [rehypeBaseImages, resolvedBase],
         ...(SITE.features.math ? [rehypeKatex] : []),
       ],
     }),

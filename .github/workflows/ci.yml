@@ -25,15 +25,3 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: ./scripts/check.sh
-
-  # Reports the result of `test` under the name that branch protection requires.
-  # `always()` matters: a skipped job counts as a passed check.
-  build:
-    needs: test
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - run: test "$RESULT" = success
-        env:
-          RESULT: ${{ needs.test.result }}

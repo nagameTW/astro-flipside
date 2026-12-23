@@ -33,7 +33,7 @@ These steps need only a browser and a GitHub account. They publish the site to G
 
 **1. Create the repo.** On [the page of this repo](https://github.com/nagameTW/astro-flipside), select **Use this template → Create a new repository**. Enter the name `my-flipside`, select **Public**, then select the create button at the bottom. GitHub Pages needs a public repo on the free plan.
 
-**2. Turn on GitHub Pages.** In the new repo, open **Settings → Pages**. Set **Source** to **GitHub Actions**.
+**2. Turn on GitHub Pages.** In the new repo, open **Settings → Pages**. Set **Source** to **GitHub Actions**. The first deploy starts when the repo is created. It fails because Pages is not on yet. Step 3 deploys again.
 
 **3. Set your URL.** In the new repo, open `src/config.ts` and select the pencil icon. Change the `site` and `base` lines, then select **Commit changes**. Replace `YOUR-NAME` with your GitHub account:
 
@@ -104,7 +104,6 @@ When you write your own `README.md`, delete `README.en.md`. The `test` job in CI
 - A site has one interface language. zh-TW and English are included. For another language, translate `src/locales/en.ts`.
 - In `npm run dev`, search works only after you run `npm run build` once, and math has no styles. Use `npm run preview` to check these two.
 - Math, Mermaid diagrams and [giscus](https://giscus.app/) comments are off by default. Turn them on under `features` in `src/config.ts`.
-- The demo posts "Kitchen sink" and 「功能總覽」 each have one image with the fixed path `/astro-flipside/og.png`. It does not show if `base` is different, which includes Vercel. Other pages are not affected.
 
 ## Update and remove
 

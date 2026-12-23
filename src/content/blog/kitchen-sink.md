@@ -74,10 +74,8 @@ Inline code like `npm run build` sits in a sentence without breaking it.
   same as an image imported from `src/` (verified: this renders as
   `/astro-flipside/_astro/avatar.<hash>.webp` — Astro's default image
   service re-encodes raster images to webp, unlike the plain-copy
-  behavior the old SVG got here). Plain `![](/og.png)`-style absolute paths
-  would NOT get this treatment; only `heroImage` in frontmatter (see
-  BlogPost.astro) and this colocated relative form are base-prefixed
-  automatically. (Photo: Baruk Granda, same avatar as the Life/Work
+  behavior the old SVG got here). An absolute path such as `![](/og.png)`
+  points to `public/`: it gets the base prefix, but no optimization. (Photo: Baruk Granda, same avatar as the Life/Work
   cards — https://unsplash.com/photos/OHLRskxOpjI.)
 -->
 
@@ -88,16 +86,12 @@ shrink it, like the sized example below.
 
 <!--
   Sizing needs a real `width` attribute, and Markdown's `![]()` syntax has
-  no way to set one, so this is raw HTML — which Astro's Markdown pipeline
-  passes straight through unprocessed (verified with `npm run build`: the
-  `src` comes out byte-for-byte, no hashing, no base prefix). That also
-  means the usual root-relative shortcut 404s here (confirmed against
-  `npm run preview`): the only `src` that actually resolves is a `public/`
-  file with the base prefix spelled out by hand, the same string as
-  `SITE.base` in `src/config.ts`.
+  no way to set one, so this is raw HTML. The `src` starts with `/` and
+  points to a file in `public/`. `plugins/rehype-base-images.mjs` adds the
+  base prefix at build time. The image is not optimized or hashed.
 -->
 
-<img src="/astro-flipside/og.png" width="160" alt="Sized image demo">
+<img src="/og.png" width="160" alt="Sized image demo">
 
 ## Math and diagrams
 

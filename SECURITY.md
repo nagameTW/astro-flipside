@@ -2,10 +2,10 @@
 
 ## 支援版本 / Supported versions
 
-只支援 `main` 上最新的 commit，沒有另外維護的釋出分支。
+只支援最新的 release。修正會放在下一個 release，舊版本不另外修正。
 
-Only the latest commit on `main` is supported; there are no separately
-maintained release branches.
+Only the latest release is supported. A fix goes into the next release.
+Older versions get no separate fixes.
 
 ## 回報安全漏洞 / Reporting a vulnerability
 
