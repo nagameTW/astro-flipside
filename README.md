@@ -2,137 +2,115 @@
   <h1>Flipside</h1>
   <p>
     <a href="https://github.com/nagameTW/astro-flipside/actions/workflows/ci.yml"><img src="https://github.com/nagameTW/astro-flipside/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/github/license/nagameTW/astro-flipside?style=flat-square&logo=opensourceinitiative&logoColor=white&color=3DA639" alt="License"></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/github/license/nagameTW/astro-flipside?style=flat-square&logo=opensourceinitiative&logoColor=white&color=3DA639" alt="授權"></a>
     <img src="https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro 7">
   </p>
-  <p><a href="README.md">繁體中文</a> | <a href="docs/README.en.md">English</a></p>
+  <p>繁體中文 | <a href="README.en.md">English</a></p>
 </div>
 
-Flipside 是 [Astro](https://astro.build/) 的個人網頁與部落格範本。網頁有 Work 與 Life 兩個面向，訪客可以切換，從不同角度認識同一個人。
-
-介面預設為繁體中文，也提供英文，排版對中文友善。輸出為靜態檔案，內建文章、專案、相簿、標籤、RSS 與全文搜尋，可部署到 GitHub Pages、Vercel 等平台。範本源自作者的個人網站，示範內容為虛構。可以先瀏覽[線上示範](https://astro-flipside.vercel.app/)。
-
-另使用以下套件：
-
-- [Tocas UI](https://tocas-ui.com/)：為中文設計的 UI 框架
-- [Expressive Code](https://expressive-code.com/)：程式碼區塊
-- [Pagefind](https://pagefind.app/)：純靜態全文搜尋
+Flipside 是 [Astro](https://astro.build/) 的個人網頁與部落格範本。首頁有 Work 與 Life 兩面，訪客可以切換，從不同角度認識同一個人。
 
 <p align="center">
-  <img src="docs/hero.jpg" width="720" alt="Flipside 頁面總覽，包含 Work 與 Life 兩面、相簿、文章列表、程式碼區塊與暗色主題">
+  <a href="https://astro-flipside.vercel.app/"><img src="docs/hero.jpg" width="720" alt="Flipside 頁面總覽，包含 Work 與 Life 兩面、相簿、文章列表、程式碼區塊與暗色主題"></a>
 </p>
 
-<details>
-  <summary>Lighthouse 行動裝置分數</summary>
-  <p align="center">
-    <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fastro-flipside.vercel.app%2F&form_factor=mobile">
-      <img width="720" alt="Lighthouse 行動裝置分數：效能、無障礙、最佳做法、SEO 皆為 100" src="docs/lighthouse-score.svg">
-    </a>
-  </p>
-</details>
+**[開啟線上示範](https://astro-flipside.vercel.app/)**。示範的人物與內容為虛構。
 
-## 需求
+[選擇理由](#選擇-flipside-的理由) · [快速開始](#快速開始) · [修改內容](#修改內容) · [限制](#限制) · [更新與移除](#更新與移除)
 
-- Node.js 22.12 或更新版本
+## 選擇 Flipside 的理由
+
+- **兩面**：工作經歷與個人興趣各有一面，共用同一個網站與文章。
+- **中文排版**：介面預設為繁體中文，也提供英文。介面使用為中文設計的 [Tocas UI](https://tocas-ui.com/)。
+- **內建功能**：文章、標籤、專案、相簿、RSS、深色主題，以及 [Pagefind](https://pagefind.app/) 全文搜尋。
+- **靜態檔案**：不需要資料庫或伺服器程式。可以部署到 GitHub Pages、Vercel 等平台。
+
+適合改用其他工具的情況：製作文件網站時使用 [Starlight](https://starlight.astro.build/)。需要在網頁後台撰寫文章時使用 WordPress。
 
 ## 快速開始
 
-**1. 建立 repo**
+下列步驟只使用瀏覽器與 GitHub 帳號，網站會發佈到 GitHub Pages。範例的 repo 名稱是 `my-flipside`，換成其他名稱時，步驟中的名稱也要一起更換。
 
-選取 GitHub 頁面上方的 **Use this template**，或執行：
+**1. 建立 repo。** 在[本 repo 的頁面](https://github.com/nagameTW/astro-flipside)選取 **Use this template → Create a new repository**。名稱填 `my-flipside`，選擇 **Public**，再選取 **Create repository**。
+
+**2. 開啟 GitHub Pages。** 在新 repo 開啟 **Settings → Pages**，將 **Source** 設為 **GitHub Actions**。
+
+**3. 設定網址。** 在新 repo 開啟 `src/config.ts`，選取鉛筆圖示，修改 `site` 與 `base` 兩行，再選取 **Commit changes**。`YOUR-NAME` 換成 GitHub 帳號：
+
+```ts
+  site: "https://YOUR-NAME.github.io",
+  base: "/my-flipside",
+```
+
+**4. 確認網站已上線。** 開啟 **Actions** 分頁，等 **Deploy to GitHub Pages** 出現綠色勾號。接著開啟 `https://YOUR-NAME.github.io/my-flipside/`，頁面會顯示示範內容。之後每次修改 `main` 都會重新部署。
+
+| 看到的情況                                                | 處理方式                                               |
+| --------------------------------------------------------- | ------------------------------------------------------ |
+| 部署失敗，訊息包含 `Ensure GitHub Pages has been enabled` | 完成步驟 2，再到該次執行的頁面選取 **Re-run all jobs** |
+| 網頁沒有樣式或圖片                                        | 將 `base` 改為 `/` 加上 repo 名稱                      |
+
+使用 Vercel、其他平台，或名稱為 `YOUR-NAME.github.io` 的 repo 時，見[部署說明](docs/deploy.md)。
+
+### 在本機預覽
+
+需要 Node.js 22.23.4 以上與 Git。先建立 repo 並下載。以 [GitHub CLI](https://cli.github.com/) 建立：
 
 ```bash
 gh repo create my-flipside --template nagameTW/astro-flipside --public --clone
 ```
 
-**2. 在本機執行**
+若已用網頁建立 repo，改為執行：
+
+```bash
+git clone https://github.com/YOUR-NAME/my-flipside.git
+```
+
+接著安裝並啟動：
 
 ```bash
 cd my-flipside
-npm install
-npm run dev     # 開啟 http://localhost:4321，存檔後即時更新
+npm ci
+npm run dev
 ```
 
-**3. 設定網址**
+開啟終端機印出的 `Local` 網址。存檔後頁面會更新，按 Ctrl+C 可以停止。
 
-編輯 `src/config.ts` 最上方的兩個欄位。`site` 填網址，例如 `https://<帳號>.github.io`。`base` 填 repo 子路徑。若 repo 名稱為 `<帳號>.github.io`，`base` 留空字串。
+使用 coding agent 時，把 [docs/agent-install.md](docs/agent-install.md) 交給他。
 
-```ts
-base: "/my-flipside",
-```
+## 修改內容
 
-**4. 開啟 GitHub Pages**
+| 檔案                                                                  | 內容                                                 |
+| --------------------------------------------------------------------- | ---------------------------------------------------- |
+| `src/config.ts`                                                       | 網站名稱、作者、介面語言、導覽列、社群連結、選用功能 |
+| `src/data/about.ts`、`src/data/life.ts`                               | Work 面與 Life 面的自我介紹                          |
+| `src/content/blog/`                                                   | 文章。內附 3 篇示範文章，上線前可以刪除              |
+| `src/data/projects.ts`、`src/data/gallery.ts`、`src/data/trophies.ts` | 專案、相簿、獎盃牆                                   |
+| `src/assets/`                                                         | 頭像與照片                                           |
+| `public/og.png`、`public/favicon.svg`                                 | 分享連結時的預覽圖、分頁圖示                         |
 
-到 repo 的 **Settings → Pages**，將 **Source** 設為 **GitHub Actions**。只需設定一次。
+文章、專案與相簿的格式見[新增內容](docs/adding-content.md)。將 `src/config.ts` 的 `locale` 設為 `"en"`，介面會改為英文。
 
-**5. 部署**
+| 指令              | 作用                               |
+| ----------------- | ---------------------------------- |
+| `npm run dev`     | 啟動本機開發伺服器                 |
+| `npm run build`   | 建置網站到 `dist/`，並建立搜尋索引 |
+| `npm run preview` | 預覽建置結果                       |
+| `npm run check`   | 執行型別檢查                       |
 
-```bash
-git add -A
-git commit -m "first deploy"
-git push        # Actions 自動建置，約一分鐘後上線
-```
+## 限制
 
-之後每次推送到 `main` 都會自動重新部署。若網頁沒有樣式或圖片，檢查 `base`。
+- 一個網站只有一種介面語言。內建繁體中文與英文，其他語言要自行翻譯 `src/locales/en.ts`。
+- `npm run dev` 要先執行過一次 `npm run build` 才能搜尋，也不顯示數學公式的樣式。檢查這兩項時使用 `npm run preview`。
+- 數學公式、Mermaid 圖表與 [giscus](https://giscus.app/) 留言預設關閉，在 `src/config.ts` 的 `features` 開啟。
 
-## 文件
+## 更新與移除
 
-- [關於 Flipside](docs/about.md)：設計理念
-- [新增內容](docs/adding-content.md)：文章、專案、相簿
-- [部署](docs/deploy.md)：GitHub Pages 與 Vercel 的設定，其他平台
-- [CONTRIBUTING.md](CONTRIBUTING.md)：開發環境與慣例
+**更新。** 從範本建立的 repo 不會自動更新。先讀 [CHANGELOG.md](CHANGELOG.md)，再把需要的變更複製過去。1.0.0 以前的版本可能改變設定的格式。
 
-## 指令
+**移除。** 在 repo 的 **Settings → Pages** 選取網址旁的選單，再選取 **Unpublish site**，網站會下線，repo 會保留。本機的檔案都在 `my-flipside` 資料夾內。
 
-在專案根目錄執行：
+## 貢獻與授權
 
-| 指令              | 說明                                         |
-| :---------------- | :------------------------------------------- |
-| `npm run dev`     | 在 `localhost:4321` 啟動本機開發伺服器       |
-| `npm run build`   | 建置正式版到 `dist/`，再用 Pagefind 建立索引 |
-| `npm run preview` | 在本機預覽正式版建置結果                     |
-| `npm run check`   | 對專案做型別檢查                             |
-| `npm test`        | 執行 `plugins/*.test.mjs` 的單元測試         |
-| `npm run fmt`     | 用 Prettier 格式化程式碼                     |
+歡迎回報錯誤與小型修正，請先讀 [CONTRIBUTING.md](CONTRIBUTING.md)。問題與建議使用 [issue 表單](https://github.com/nagameTW/astro-flipside/issues/new/choose)。回報漏洞的方式見 [SECURITY.md](SECURITY.md)。
 
-## 介面語言
-
-預設為 `"zh-TW"`。若要改成英文，將 `src/config.ts` 的 `locale` 設為 `"en"`。字典放在 `src/locales/`。若要新增語言，複製 `en.ts` 的 key 後填入翻譯。
-
-## 專案結構
-
-```
-├── src/
-│   ├── components/    # Astro 元件：Navbar、Footer、FaceToggle、blocks/ 等
-│   ├── content/blog/  # ← 部落格文章（.md / .mdx）
-│   ├── data/          # ← 關於與 Life 頁內容、相簿、作品集、獎盃牆
-│   ├── layouts/       # Layout.astro、BlogPost.astro
-│   ├── locales/       # en.ts 與 zh-TW.ts 介面字串字典
-│   ├── pages/         # 路由：首頁、關於、部落格、標籤、相簿、專案、RSS
-│   ├── styles/        # global.css
-│   ├── utils/         # 文章、時間軸、URL、對話框工具函式
-│   └── config.ts      # ← 網站設定的唯一來源
-├── plugins/           # 建置期 remark 與 rehype 外掛，附單元測試
-├── docs/
-│   ├── about.md           # 關於 Flipside
-│   ├── adding-content.md  # 新增文章、專案、相簿
-│   ├── deploy.md          # 部署設定
-│   ├── *.en.md            # 各文件的英文版
-│   └── README.en.md       # English README
-├── CONTRIBUTING.md    # 如何貢獻
-└── SECURITY.md        # 安全政策
-```
-
-標示箭頭的位置是架設新網站時要編輯的內容。
-
-## 參與貢獻
-
-歡迎 issue 與 PR。回報問題與功能建議請用 [issue 表單](../../issues/new/choose)。小修正可以開 PR。大改動請先開 issue 討論方向。詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## 授權
-
-[MIT](LICENSE)
-
-## 致謝
-
-底層是 [Tocas UI](https://tocas-ui.com/)。部落格骨架依循 Astro 官方 blog starter。
+授權是 [MIT](LICENSE)。部落格骨架依循 Astro 官方的 blog starter。程式碼區塊使用 [Expressive Code](https://expressive-code.com/)。設計理念見[關於 Flipside](docs/about.md)。
